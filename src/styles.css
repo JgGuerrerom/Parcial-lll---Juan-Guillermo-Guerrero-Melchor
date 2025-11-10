@@ -1,49 +1,62 @@
-@import url("https://fonts.googleapis.com/css2?family=Flexo:wght@400;600;700&display=swap");
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
 
 :root {
-  /* Nuevo esquema de colores */
-  --pokemon-primary: #4c6ef5;
-  --pokemon-secondary: #00c9a7;
-  --pokemon-accent: #ffd43b;
-  --pokemon-dark: #1a1b1e;
-  --pokemon-light: #f8f9fa;
+  /* Esquema de colores Cyberpunk */
+  --cyber-primary: #00ffd5;
+  --cyber-secondary: #ff008c;
+  --cyber-accent: #ffee00;
+  --cyber-dark: #0a0a0a;
+  --cyber-darker: #050505;
+  --cyber-light: #ffffff;
   
-  /* Gradientes modernos */
-  --gradient-primary: linear-gradient(135deg, #4c6ef5, #15aabf);
-  --gradient-secondary: linear-gradient(135deg, #00c9a7, #37b24d);
-  --gradient-accent: linear-gradient(135deg, #ffd43b, #ff922b);
-  --gradient-dark: linear-gradient(135deg, #1a1b1e, #2b2d31);
+  /* Gradientes Cyberpunk */
+  --gradient-cyber: linear-gradient(45deg, var(--cyber-primary), var(--cyber-secondary));
+  --gradient-accent: linear-gradient(45deg, var(--cyber-accent), var(--cyber-secondary));
+  --gradient-dark: linear-gradient(180deg, var(--cyber-dark), var(--cyber-darker));
   
   /* Efectos y brillos */
-  --accent-glow: 0 0 20px rgba(76, 110, 245, 0.5);
-  --card-glow: 0 0 30px rgba(0, 201, 167, 0.3);
-  --card-shine: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 60%);
+  --neon-glow: 0 0 20px var(--cyber-primary);
+  --neon-glow-secondary: 0 0 20px var(--cyber-secondary);
+  --neon-text-shadow: 0 0 5px var(--cyber-primary), 0 0 10px var(--cyber-primary);
+  --cyber-border: 1px solid rgba(0, 255, 213, 0.3);
   
-  /* Tipos Pokémon modernos */
-  --type-fire: linear-gradient(135deg, #ff6b6b, #f03e3e);
-  --type-water: linear-gradient(135deg, #339af0, #1971c2);
-  --type-grass: linear-gradient(135deg, #51cf66, #2f9e44);
-  --type-electric: linear-gradient(135deg, #ffd43b, #f08c00);
-  --type-psychic: linear-gradient(135deg, #da77f2, #9c36b5);
-  --type-dragon: linear-gradient(135deg, #4c6ef5, #364fc7);
-  --type-fairy: linear-gradient(135deg, #ff8787, #e03131);
-  --type-dark: linear-gradient(135deg, #495057, #212529);
-  --type-steel: linear-gradient(135deg, #adb5bd, #868e96);
+  /* Tipos de Pokémon Cyber */
+  --type-fire: #ff4d4d;
+  --type-water: #00ffff;
+  --type-grass: #00ff9d;
+  --type-electric: #ffff00;
+  --type-psychic: #ff00ff;
+  --type-dragon: #7700ff;
+  --type-fairy: #ff69b4;
+  --type-dark: #1a1a1a;
+  --type-steel: #b3b3b3;
   
   /* Elementos de diseño */
-  --card-border-radius: 20px;
-  --pokeball-size: 200px;
-  --header-height: 80px;
+  --cyber-angle: -3deg;
+  --card-border-radius: 4px;
+  --glitch-offset: 2px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: "Flexo", sans-serif;
-  background: var(--pokemon-dark);
-  color: white;
-  overflow-x: hidden;
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--cyber-darker);
+  color: var(--cyber-light);
+  line-height: 1.6;
   min-height: 100vh;
+  overflow-x: hidden;
   position: relative;
 }
 
@@ -55,29 +68,38 @@ body::before {
   width: 100%;
   height: 100%;
   background: 
-    linear-gradient(45deg, rgba(76, 110, 245, 0.1) 0%, transparent 40%),
-    linear-gradient(-45deg, rgba(0, 201, 167, 0.1) 0%, transparent 40%),
-    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5C16.2 5 5 16.2 5 30s11.2 25 25 25 25-11.2 25-25S43.8 5 30 5zm0 45C17.3 50 7 39.7 7 27s10.3-23 23-23 23 10.3 23 23-10.3 23-23 23z' fill='%234c6ef5' fill-opacity='0.05'/%3E%3C/svg%3E");
+    linear-gradient(0deg, transparent 95%, rgba(0, 255, 213, 0.1) 100%),
+    linear-gradient(90deg, transparent 95%, rgba(0, 255, 213, 0.1) 100%);
+  background-size: 20px 20px;
   pointer-events: none;
   z-index: 1;
-  animation: backgroundShift 20s ease-in-out infinite;
+  opacity: 0.5;
 }
 
-/* =======================
-   HEADER
-======================= */
+/* Grid Layout */
+.app {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "cards detail"
+    "invoked invoked";
+  grid-template-columns: 1fr 380px;
+  gap: 2rem;
+}
+
+/* Header */
 .app-header {
   grid-area: header;
-  background: var(--gradient-primary);
-  padding: 2rem;
-  border-radius: 24px;
+  background: var(--dark-surface);
+  padding: 2.5rem;
+  border-radius: 20px;
   position: relative;
-  box-shadow: 
-    0 10px 30px rgba(76, 110, 245, 0.2),
-    0 0 0 1px rgba(255, 255, 255, 0.1);
   overflow: hidden;
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 136, 0.1);
 }
 
 .app-header::before {
@@ -119,26 +141,40 @@ body::before {
 }
 
 .main-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 4rem;
   text-align: center;
-  font-size: 3.5rem;
-  font-family: 'Press Start 2P', cursive;
   text-transform: uppercase;
-  background: linear-gradient(
-    45deg,
-    var(--pokemon-primary),
-    var(--pokemon-secondary),
-    var(--pokemon-accent)
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: 
-    0 2px 4px rgba(0, 0, 0, 0.2);
+  color: var(--cyber-primary);
+  text-shadow: var(--neon-text-shadow);
   margin: 0;
-  animation: gradient 6s ease infinite;
-  letter-spacing: 2px;
-  filter: drop-shadow(0 2px 4px rgba(76, 110, 245, 0.3));
+  position: relative;
+  letter-spacing: 4px;
+}
+
+.main-title::before,
+.main-title::after {
+  content: attr(data-text);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  opacity: 0.8;
+}
+
+.main-title::before {
+  animation: glitch-1 2s infinite;
+  color: var(--cyber-secondary);
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  transform: translate(var(--glitch-offset));
+}
+
+.main-title::after {
+  animation: glitch-2 3s infinite;
+  color: var(--cyber-accent);
+  clip-path: polygon(0 80%, 100% 20%, 100% 100%, 0 100%);
+  transform: translate(calc(var(--glitch-offset) * -1));
 }
 
 /* =======================
@@ -162,12 +198,14 @@ body::before {
 ======================= */
 .pokemon-grid {
   grid-area: cards;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  padding: 1rem;
-  justify-content: center;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+  background: var(--cyber-dark);
+  border: var(--cyber-border);
+  position: relative;
+  clip-path: polygon(0 0, 100% 0, 98% 100%, 2% 100%);
 }
 
 /* filtros y botones */
@@ -204,21 +242,45 @@ body::before {
 .load-more:hover { transform: translateY(-3px); }
 
 .pokemon-card {
-  background: rgba(26, 27, 30, 0.8);
-  border-radius: 24px;
-  overflow: hidden;
+  background: rgba(10, 10, 10, 0.95);
+  border: var(--cyber-border);
+  border-radius: var(--card-border-radius);
+  padding: 1.5rem;
   position: relative;
-  text-align: center;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   cursor: pointer;
-  box-shadow: 
-    0 8px 20px rgba(0, 0, 0, 0.2),
-    0 0 0 1px rgba(255, 255, 255, 0.1);
-  width: 220px;
-  margin: 0 auto;
-  backdrop-filter: blur(10px);
-  padding: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  transform: skew(var(--cyber-angle));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pokemon-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gradient-cyber);
+  animation: glowLine 2s infinite linear;
+}
+
+.pokemon-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--gradient-cyber);
+  animation: glowLine 2s infinite linear 1s;
+}
+
+.pokemon-card > * {
+  transform: skew(calc(var(--cyber-angle) * -1));
 }
 
 .pokemon-card::before {
@@ -289,11 +351,15 @@ body::before {
 }
 
 .pokemon-name {
-  color: var(--pokemon-yellow);
-  font-size: 1.3rem;
-  text-transform: capitalize;
-  margin-top: 0.5rem;
-  text-shadow: 0 0 8px rgba(255, 203, 5, 0.4);
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--cyber-primary);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  margin: 1rem 0;
+  text-shadow: var(--neon-text-shadow);
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 2;
 }
 
 .type-badges {
@@ -304,16 +370,18 @@ body::before {
 }
 
 .type-badge {
-  padding: 6px 12px;
-  border-radius: 20px;
-  color: white;
-  font-weight: bold;
+  padding: 0.5rem 1rem;
+  background: var(--cyber-darker);
+  color: var(--cyber-primary);
+  border: 1px solid currentColor;
+  font-family: 'Share Tech Mono', monospace;
   font-size: 0.8rem;
-  text-transform: capitalize;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 2px;
   position: relative;
   overflow: hidden;
   transition: all 0.3s ease;
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
 }
 
 .type-badge::before {
@@ -561,21 +629,34 @@ button, .invoke-button {
 /* =======================
    ANIMACIONES
 ======================= */
-@keyframes gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+@keyframes glitch-1 {
+  0%, 100% { transform: none; opacity: 1; }
+  50% { transform: translate(var(--glitch-offset), 2px); opacity: 0.75; }
 }
 
-@keyframes slide {
-  from { background-position: 0 0; }
-  to { background-position: 30px 60px; }
+@keyframes glitch-2 {
+  0%, 100% { transform: none; opacity: 0.25; }
+  50% { transform: translate(calc(var(--glitch-offset) * -1), -2px); opacity: 0.5; }
 }
 
-@keyframes pulse {
-  0% { transform: translateY(-50%) scale(1) rotate(0deg); opacity: 0.2; }
-  50% { transform: translateY(-50%) scale(1.2) rotate(180deg); opacity: 0.3; }
-  100% { transform: translateY(-50%) scale(1) rotate(360deg); opacity: 0.2; }
+@keyframes glowLine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
 }
 
 @keyframes backgroundShift {
